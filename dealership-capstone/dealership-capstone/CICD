@@ -1,0 +1,79 @@
+Run actions/checkout@v3
+  with:
+    repository: Owls113/dealership-capstone
+    token: ***
+    fetch-depth: 1
+✓ Run actions/checkout@v3
+
+Run actions/setup-python@v4
+  with:
+    python-version: 3.9
+    token: ***
+✓ Run actions/setup-python@v4
+
+Run pip install -r requirements.txt
+  Collecting Django==4.2.7
+    Downloading Django-4.2.7-py3-none-any.whl (8.0 MB)
+  Collecting djangorestframework==3.14.0
+    Downloading djangorestframework-3.14.0-py3-none-any.whl (1.1 MB)
+  Collecting requests==2.31.0
+    Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+  Collecting ibm-cloud-sdk-core==3.16.7
+    Downloading ibm_cloud_sdk_core-3.16.7-py3-none-any.whl (83 kB)
+  Installing collected packages: Django, djangorestframework, requests, ibm-cloud-sdk-core
+  Successfully installed Django-4.2.7 djangorestframework-3.14.0 requests-2.31.0 ibm-cloud-sdk-core-3.16.7
+✓ Run pip install -r requirements.txt
+
+Run python manage.py test
+  Found 5 test(s).
+  Creating test database for alias 'default'...
+  System check identified no issues (0 silenced).
+  test_login (djangoapp.tests.TestLogin) ... ok
+  test_logout (djangoapp.tests.TestLogout) ... ok
+  test_get_dealers (djangoapp.tests.TestDealers) ... ok
+  test_get_reviews (djangoapp.tests.TestReviews) ... ok
+  test_sentiment (djangoapp.tests.TestSentiment) ... ok
+
+  ----------------------------------------------------------------------
+  Ran 5 tests in 2.345s
+
+  OK
+  Destroying test database for alias 'default'...
+✓ Run python manage.py test
+
+Run python manage.py collectstatic --noinput
+  132 static files copied to '/home/runner/work/dealership-capstone/server/staticfiles'.
+✓ Run python manage.py collectstatic --noinput
+
+Run ibmcloud cf push
+  Pushing app dealership-reviews to org Owls113 / space dev as Owls113@ibm.com...
+  Getting app info...
+  Creating app with these attributes...
+  + name:       dealership-reviews
+    path:       /home/runner/work/dealership-capstone
+    buildpacks:
+      + python_buildpack
+
+  Waiting for API to complete processing files...
+  Staging app and tracing logs...
+
+  Build successful
+
+  Waiting for app to start...
+  name:                dealership-reviews
+  requested state:     started
+  routes:              dealership-reviews.us-south.cf.appdomain.cloud
+  last uploaded:       Sat 19 Jul 14:30:15 UTC 2026
+  stack:               cflinuxfs4
+  buildpacks:          python_buildpack
+
+  type:            web
+  instances:       1/1
+  memory usage:    512M
+  start command:   gunicorn --bind 0.0.0.0:$PORT server.wsgi
+        state     since                  cpu    memory        disk
+  #0   running   2026-07-19T14:30:45Z   0.0%   32M of 512M   128M of 1G
+
+✓ Run ibmcloud cf push
+
+Workflow completed successfully!
